@@ -1,0 +1,102 @@
+[
+  {
+    "model": "naive",
+    "params": 532320,
+    "val_loss": 5.123936200141907,
+    "val_ppl": 167.99533314891403,
+    "accuracy": 0.1262939453125,
+    "distinct_predictions": 152,
+    "tokens_per_sec": 110898,
+    "throughput_samples": [
+      116715,
+      108734,
+      114160,
+      94696,
+      110898
+    ],
+    "ppl_2x": 174.6546132615494,
+    "ppl_4x": 259.6027441515479,
+    "selection_loss": 5.191707289218902,
+    "step": 1600
+  },
+  {
+    "model": "sinusoidal",
+    "params": 532320,
+    "val_loss": 5.739874732494354,
+    "val_ppl": 311.0254471590355,
+    "accuracy": 0.073876953125,
+    "distinct_predictions": 16,
+    "tokens_per_sec": 112525,
+    "throughput_samples": [
+      103746,
+      111229,
+      116923,
+      112525,
+      116746
+    ],
+    "ppl_2x": 566.0376108585783,
+    "ppl_4x": 681.3451129739572,
+    "selection_loss": 5.830088973045349,
+    "step": 1600
+  },
+  {
+    "model": "learned",
+    "params": 544608,
+    "val_loss": 5.079348158836365,
+    "val_ppl": 160.66929092968738,
+    "accuracy": 0.12568359375,
+    "distinct_predictions": 163,
+    "tokens_per_sec": 116790,
+    "throughput_samples": [
+      114362,
+      116790,
+      109505,
+      123235,
+      127480
+    ],
+    "ppl_2x": null,
+    "ppl_4x": null,
+    "selection_loss": 5.152886426448822,
+    "step": 1600
+  },
+  {
+    "model": "rope",
+    "params": 532320,
+    "val_loss": 4.855129992961883,
+    "val_ppl": 128.3973808857661,
+    "accuracy": 0.1525634765625,
+    "distinct_predictions": 258,
+    "tokens_per_sec": 94054,
+    "throughput_samples": [
+      86795,
+      98696,
+      94054,
+      92078,
+      95164
+    ],
+    "ppl_2x": 128.95093639110166,
+    "ppl_4x": 133.89309757578874,
+    "selection_loss": 4.915765923261643,
+    "step": 1600
+  },
+  {
+    "model": "waveprune",
+    "params": 532320,
+    "val_loss": 4.814805340766907,
+    "val_ppl": 123.3228040510802,
+    "accuracy": 0.1567138671875,
+    "distinct_predictions": 294,
+    "tokens_per_sec": 67968,
+    "throughput_samples": [
+      67369,
+      69663,
+      67839,
+      69150,
+      67968
+    ],
+    "ppl_2x": 122.40618812824532,
+    "ppl_4x": 122.89425260848971,
+    "selection_loss": 4.868924337625503,
+    "step": 1600
+  }
+]

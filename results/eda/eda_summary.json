@@ -1,0 +1,159 @@
+{
+  "files": 10,
+  "sources": 10,
+  "per_source": {
+    "aochildes": {
+      "words": 89491,
+      "lines": 4501,
+      "characters": 453024,
+      "tokens": 149995
+    },
+    "bnc_spoken": {
+      "words": 90757,
+      "lines": 6142,
+      "characters": 480950,
+      "tokens": 149942
+    },
+    "cbt": {
+      "words": 92480,
+      "lines": 4489,
+      "characters": 480946,
+      "tokens": 149924
+    },
+    "children_stories": {
+      "words": 98887,
+      "lines": 908,
+      "characters": 508506,
+      "tokens": 149887
+    },
+    "gutenberg": {
+      "words": 83692,
+      "lines": 1748,
+      "characters": 465557,
+      "tokens": 149901
+    },
+    "open_subtitles": {
+      "words": 88087,
+      "lines": 2705,
+      "characters": 465910,
+      "tokens": 149949
+    },
+    "qed": {
+      "words": 89278,
+      "lines": 1648,
+      "characters": 485571,
+      "tokens": 149995
+    },
+    "simple_wikipedia": {
+      "words": 71495,
+      "lines": 1878,
+      "characters": 417489,
+      "tokens": 149902
+    },
+    "switchboard": {
+      "words": 93892,
+      "lines": 2552,
+      "characters": 483538,
+      "tokens": 149991
+    },
+    "wikipedia": {
+      "words": 71641,
+      "lines": 1144,
+      "characters": 432928,
+      "tokens": 149665
+    }
+  },
+  "lines": 27715,
+  "words": 869700,
+  "tokens": 1499151,
+  "characters": 4674419,
+  "median_words": 22.0,
+  "p95_words": 89.0,
+  "max_words": 971,
+  "duplicate_lines": 1333,
+  "unique_words": 65823,
+  "unique_tokens": 1939,
+  "vocabulary_size": 2048,
+  "top_20_tokens": [
+    [
+      ",",
+      61176
+    ],
+    [
+      ".",
+      57079
+    ],
+    [
+      "\u0120the",
+      43265
+    ],
+    [
+      "<eos>",
+      27715
+    ],
+    [
+      "\u0120and",
+      24966
+    ],
+    [
+      "\u0120to",
+      22004
+    ],
+    [
+      "\u0120a",
+      20972
+    ],
+    [
+      "\u0120of",
+      18341
+    ],
+    [
+      "\u0120in",
+      15576
+    ],
+    [
+      "\u0120you",
+      15526
+    ],
+    [
+      "\u0120i",
+      15089
+    ],
+    [
+      "\u0120that",
+      14372
+    ],
+    [
+      "\u0120it",
+      14283
+    ],
+    [
+      "s",
+      13832
+    ],
+    [
+      "?",
+      12326
+    ],
+    [
+      "'s",
+      12151
+    ],
+    [
+      "\u0120was",
+      10369
+    ],
+    [
+      "\u0120he",
+      10221
+    ],
+    [
+      "ed",
+      9272
+    ],
+    [
+      "\u0120is",
+      8763
+    ]
+  ]
+}

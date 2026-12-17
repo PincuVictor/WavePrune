@@ -1,0 +1,51 @@
+{
+  "mode": "midterm",
+  "config": {
+    "seed": 42,
+    "max_tokens": 1500000,
+    "vocab_size": 2048,
+    "d_model": 96,
+    "n_layers": 3,
+    "n_heads": 3,
+    "d_ff": 384,
+    "dropout": 0.1,
+    "train_seq_len": 128,
+    "batch_size": 8,
+    "max_steps": 1600,
+    "eval_interval": 200,
+    "eval_tokens": 40960,
+    "lr": 0.001,
+    "waveprune_periods": 1.0
+  },
+  "unigram": {
+    "ppl": 538.0864904305955,
+    "accuracy": 0.034716796875
+  },
+  "device": "cpu",
+  "threads": 6,
+  "revision": "cc97294c35939b99347da1c60090d7994de7076f",
+  "seconds": 324.18628979999994,
+  "torch": "2.6.0+cpu",
+  "sources_sha256": {
+    "data/10M/aochildes.txt": "258f9966f2b85813f5cb30b0340f0536996bdfc955f58f0ed0f22a06b0d5a772",
+    "data/10M/bnc_spoken.txt": "a50efbb0ca959a321f26711dfd3b7857784df5007ed7a1bea21e17b0425598af",
+    "data/10M/cbt.txt": "382dc379adaa9df255e7f4519c2eb498b031a6d1cb0ee3f8ca222d4a1618f554",
+    "data/10M/children_stories.txt": "3e22370fa2377e6ba0afd0b10c8a27ecdee530070631fb2e83737e6a4d5c992c",
+    "data/10M/gutenberg.txt": "65fae4b752f875bcbdb9bf3737e7fcb424cf7b632a895ea6bb9f1c97352a1ecb",
+    "data/10M/open_subtitles.txt": "c8dad8af34ae522cbb48a6016b3b0500591c7a6dafc9875dfa84c895aa2829b3",
+    "data/10M/qed.txt": "753c368bfebee00ac26a3bafc99b4694a8a5d635b3532370af31c2ba6563fa42",
+    "data/10M/simple_wikipedia.txt": "9c9e8d12807423158d6d97cf247b684d8ce220bb9c3aef2be603a1510bbd66df",
+    "data/10M/switchboard.txt": "6098ec793fcd7f7145267fc552ee72fb59c0def98722e226e3e1bc078af412b6",
+    "data/10M/wikipedia.txt": "57967b8b1573a3ce931805305724101d823cb6b3d42a5083b9b59da195d37577",
+    "data/dev/aochildes.txt": "1a76fce3f12430505997a469c328582f544e31334119bfce8d3d962adf88f293",
+    "data/dev/bnc_spoken.txt": "1993123662ae80c5d12a65f907d95d6dc5ab513df5421a3daa082401f08ea93b",
+    "data/dev/cbt.txt": "996cec4653cfc62e90cd776b1b55736cae2a2596b309cefcadc8ffa1d43bcb6f",
+    "data/dev/children_stories.txt": "d697dc485fa85a810f794d1ff0e64660157852e8f4a4811d6009b678ecafd65d",
+    "data/dev/gutenberg.txt": "6fab3e28e371b1f9cda7d71c79e488b76cf373139a08aae59b9316979b80ad6c",
+    "data/dev/open_subtitles.txt": "667b875c46c907d6ae36769e78d251f71b0e3fa4ee1eb0982db640fea045fdfa",
+    "data/dev/qed.txt": "db6ad0914bc3f373168da8262afe52db95e5f438f2b617622fa8c1a47bcb376a",
+    "data/dev/simple_wikipedia.txt": "1c618cd8a56037dd59cb2302c9ceb379e86d9582e3e0834ddaf4f4d93a755d5c",
+    "data/dev/switchboard.txt": "ac5cf02e0d9c9fdd37f7016e3a2741ae8123d192ccfab0517364536fa02aa0a0",
+    "data/dev/wikipedia.txt": "7b169ca10e3346a2a55ae1618dd25f1c2015344dd2783e57e473a7809b68c36b"
+  }
+}

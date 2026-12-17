@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+data/*
+!data/.gitkeep
+results/**/checkpoints/
+results/fast/
+results/full/
+.local/
+*.tmp
+WavePrune_Midterm*.zip

@@ -1,0 +1,38 @@
+seed: 42
+max_tokens: 1500000
+vocab_size: 8192
+d_model: 256
+n_layers: 4
+n_heads: 4
+d_ff: 1024
+dropout: 0.1
+train_seq_len: 128
+batch_size: 32
+max_steps: 1000
+eval_interval: 100
+eval_tokens: 40960
+lr: 0.0005
+waveprune_periods: 1.0
+fast:
+  max_tokens: 32000
+  vocab_size: 512
+  d_model: 48
+  n_layers: 2
+  n_heads: 3
+  d_ff: 128
+  train_seq_len: 32
+  batch_size: 4
+  max_steps: 200
+  eval_interval: 40
+  eval_tokens: 2560
+  lr: 0.001
+midterm:
+  vocab_size: 2048
+  d_model: 96
+  n_layers: 3
+  n_heads: 3
+  d_ff: 384
+  batch_size: 8
+  max_steps: 1600
+  eval_interval: 200
+  lr: 0.001
