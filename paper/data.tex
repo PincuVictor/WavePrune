@@ -1,0 +1,78 @@
+\subsection{Corpus and sampling}
+The 2023 BabyLM organizers combined transcripts, subtitles, books and expository text to study learning with limited exposure \citep{warstadt2023}. Sources include speech collected by the BNC Consortium, CHILDES contributors and Switchboard researchers. The organizers partitioned sources in chunks of at least 2,000 lines and sampled the ten-million-word Strict-Small corpus from the larger training set.
+
+We fixed the \href{https://huggingface.co/datasets/cambridge-climb/BabyLM}{Cambridge CLIMB mirror} of the 2023 release for reproducibility. The \href{https://babylm.github.io/}{2026 challenge} uses a newer detoxified corpus.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Source & Lines & Words & Tokens\\
+\midrule
+AO-CHILDES & 4,501 & 89,491 & 149,995\\
+Spoken BNC & 6,142 & 90,757 & 149,942\\
+Book Test & 4,489 & 92,480 & 149,924\\
+Children's stories & 908 & 98,887 & 149,887\\
+Gutenberg & 1,748 & 83,692 & 149,901\\
+OpenSubtitles & 2,705 & 88,087 & 149,949\\
+QED & 1,648 & 89,278 & 149,995\\
+Simple Wikipedia & 1,878 & 71,495 & 149,902\\
+Switchboard & 2,552 & 93,892 & 149,991\\
+Wikipedia & 1,144 & 71,641 & 149,665\\
+\midrule
+Total & 27,715 & 869,700 & 1,499,151\\
+\bottomrule
+\end{tabular*}
+\caption{Training sample. Tokens include a line-end marker. Book Test denotes the Children's Book Test corpus.}
+\label{tab:corpus}
+\end{table}
+
+We removed filename headers and empty lines, trimmed whitespace and inserted a marker after each line. We fitted one byte-level byte-pair encoding (BPE) tokenizer on training text, reading up to the line that reached 150,000 words per source or the end of the file. For training we kept complete lines up to 150,000 \emph{BPE tokens} per source. Training windows preserve source order and cannot cross into a different file.
+
+\subsection{Exploratory analysis}
+Table~\ref{tab:corpus} and Figure~\ref{fig:sources} show why we budgeted tokens. The spoken BNC sample takes nearly seven times as many lines as the children's stories for roughly the same token count. Line lengths have a median of 22 whitespace-delimited words, a 95th percentile of 89 and a maximum of 971. A line may contain multiple sentences or a fragment. We retained 1,333 repeated line occurrences, including short conversational expressions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\columnwidth]{figures/sources.pdf}
+\caption{Word shares vary even with nearly equal BPE token counts. The sample gives OpenSubtitles less weight than the original 30\% allocation.}
+\label{fig:sources}
+\end{figure}
+
+Our sample contains 65,823 distinct word forms and 1,939 of the 2,048 vocabulary entries. The most common tokens are a comma (61,176), a period (57,079) and a space followed by \emph{the} (43,265). Frequent punctuation can make a weak predictor look plausible. We count distinct top predictions and include an add-one smoothed unigram baseline.
+
+\begin{table*}[t]
+\centering
+\small
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Position method & Parameters & Loss & PPL 128 & PPL 256 & PPL 512 & Top-1 & Distinct & Tokens/s\\
+\midrule
+Naive & 532,320 & 5.1239 & 168.00 & 174.65 & 259.60 & 12.63\% & 152 & 110,898\\
+Sinusoidal & 532,320 & 5.7399 & 311.03 & 566.04 & 681.35 & 7.39\% & 16 & 112,525\\
+Learned absolute & 544,608 & 5.0793 & 160.67 & --- & --- & 12.57\% & 163 & \textbf{116,790}\\
+RoPE & 532,320 & 4.8551 & 128.40 & 128.95 & 133.89 & 15.26\% & 258 & 94,054\\
+WavePrune & 532,320 & \textbf{4.8148} & \textbf{123.32} & \textbf{122.41} & \textbf{122.89} & \textbf{15.67\%} & 294 & 67,968\\
+\bottomrule
+\end{tabular*}
+\caption{Held-out development results on the same 40,960 targets. Loss in nats, top-1 accuracy, distinct top predictions and throughput refer to length 128. Lower perplexity (PPL) is better. Dashes mark positions outside the learned table.}
+\label{tab:models}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.9\textwidth]{figures/learning.pdf}
+\caption{Training loss by interval and checkpoint selection loss. All five selection curves reach their minima at step 1,600.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Position and attention}
+Our naive variant adds $(i+1)/128$ to one input channel at zero-based position $i$. A uniform shift across all channels would disappear under layer normalization. The sinusoidal variant adds fixed sines and cosines. Learned positions use 128 trainable vectors. We report no longer-length scores for that table because positions beyond 127 have no trained entries.
+
+For the rotary variants, let $d_h=32$ and let $c$ index the 16 pairs in a head, starting at zero. Each pair rotates at frequency $f_c=10000^{-2c/d_h}$. Let $s_c(i,j)$ be the dot product of query pair $c$ at $i$ and key pair $c$ at $j$ after rotation. For $j\leq i$, WavePrune uses the following logit \citep[Eq.~6]{du2026}.
+\begin{equation}
+\ell_{ij}=\frac{1}{\sqrt{d_h}}\sum_{c=0}^{15}
+s_c(i,j)\,\mathbf{1}\{i-j\leq 2\pi/f_c\}.
+\label{eq:mask}
+\end{equation}
+RoPE retains every term. The fastest pair has a period of about 6.28 tokens. At distance seven its contribution becomes zero under WavePrune, but slower pairs can still represent that key. The causal mask excludes future keys before softmax. We verified the masked scores using an independent relative-angle calculation.

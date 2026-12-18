@@ -1,0 +1,20 @@
+% Author details and editable individual contributions.
+% The three assignments and reflections are suggested drafts only.
+% Each member should verify or replace the text before submission.
+\newcommand{\authorA}{Victor-Andrei Pincu}
+\newcommand{\authorB}{Cosmin-Petru Andrei}
+\newcommand{\authorC}{Mara-Alina Vraciu}
+\newcommand{\emailA}{victor-andrei.pincu@s.unibuc.ro}
+\newcommand{\emailB}{cosmin-petru.andrei@s.unibuc.ro}
+\newcommand{\emailC}{mara-alina.vraciu@s.unibuc.ro}
+\newcommand{\projectlink}{\href{https://github.com/PincuVictor/WavePrune}{github.com/PincuVictor/WavePrune}}
+\author{\authorA\\{\normalfont\small\href{mailto:\emailA}{\emailA}}
+  \And \authorB\\{\normalfont\small\href{mailto:\emailB}{\emailB}}
+  \And \authorC\\{\normalfont\small\href{mailto:\emailC}{\emailC}}}
+
+\newcommand{\contributions}{%
+\begin{itemize}
+  \item \textbf{\authorA} prepared the corpus and studied its composition. Equal numbers of lines gave very different token budgets across sources. The next goal is to compare sampling strategies that preserve whole documents.
+  \item \textbf{\authorB} implemented the position variants and checked the rotary scores. A single token can contribute through slow channels after faster ones stop. The next goal is to measure the effect of each frequency band.
+  \item \textbf{\authorC} compared checkpoints and examined the final tokens of long blocks. Stable perplexity alone cannot establish retrieval. The next goal is to test recall at controlled distances.
+\end{itemize}}

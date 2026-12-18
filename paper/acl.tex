@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\pdfoutput=1
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\title{How Stable Is WavePrune Beyond the Training Context?\\
+A Small-Scale Study on BabyLM\\[0.6em]
+\small Archaeology of Intelligent Machines \enspace / \enspace Midterm Report \enspace / \enspace 2026}
+\input{team}
+\begin{document}
+\maketitle
+\begin{abstract}
+A decoder trained on 128 tokens can accept a longer sequence and still make worse predictions. We examine whether limiting each rotary channel to one period reduces this degradation. We trained five positional variants of a small Transformer on 1.50 million tokens from ten BabyLM sources. At 512 tokens, WavePrune achieved perplexity 122.89 against 133.89 for standard rotary position embeddings (RoPE). On the same final targets, extending the input from 128 to 512 tokens raised perplexity by 13.23 for RoPE and 0.35 for WavePrune. The dense WavePrune implementation processed 28\% fewer tokens per second on CPU. This single run suggests more stable predictions with extra context. It leaves open whether the model retrieves distant information.
+\end{abstract}
+
+\section{Introduction}
+\label{section:intro}
+Consider a model predicting the final word of a book excerpt. Does it benefit from seeing three additional paragraphs, or does the extra text distract it? We chose this question because a small decoder makes it possible to vary the amount of preceding text while keeping the prediction targets fixed.
+
+We compare a normalized position index, fixed sinusoids, learned absolute positions, RoPE and WavePrune. Our main comparison is between the last two. They have identical parameter counts and differ only in which query--key contributions enter an attention score. We first measure prediction across whole blocks. We then isolate the last quarter of each long block, where the model can see the most additional history.
+
+\subsection{Related work}
+\citet{vaswani2017} added fixed sinusoids to token embeddings and also evaluated learned positions. Both approaches tell a model where a token occurs. Fixed functions can be evaluated at new indices, while a learned table has a finite range.
+
+\citet{su2021} introduced RoPE. Rotating query and key components in pairs makes their dot product sensitive to relative distance. A pair repeats its orientation after one full rotation. Different pairs rotate at different rates, so repetition in one pair need not make two complete position representations identical.
+
+Other approaches address longer contexts directly. ALiBi adds a distance penalty to attention logits \citep{press2022}. Position interpolation compresses the range of positions supplied to a rotary model \citep{chen2023}. These methods motivate our extrapolation test. We did not train either variant.
+
+\citet{du2026} proposed WavePrune to suppress repeated attention peaks. Each pair contributes only within its first period. The authors report lower validation loss beyond the training length in pretraining experiments. We reproduce the channel mask at a smaller scale and examine its behavior across the varied domains of BabyLM \citep{warstadt2023}.
+
+\subsection{Individual contributions and learning}
+\contributions
+
+\section{Approach}
+\label{section:approach}
+\input{data}
+\input{experiment}
+\bibliographystyle{acl_natbib}
+\bibliography{custom}
+\end{document}

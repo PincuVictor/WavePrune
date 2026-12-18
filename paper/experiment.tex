@@ -1,0 +1,55 @@
+\subsection{Training protocol}
+Our causal decoder has three pre-normalized blocks, three heads per block, width 96, feed-forward width 384 and tied embeddings. We use dropout 0.1, gradient norm clipping at 1 and AdamW with cosine decay from 0.001. Seed 42 fixes shared weights, dropout and sampled windows. Each model sees $1{,}600\times8\times128=1{,}638{,}400$ targets sampled with replacement.
+
+\subsection{Evaluation}
+Each development file supplies two successive spans of 4,097 tokens. Every 200 steps we use the first spans to select the lowest-loss checkpoint. The second spans provide a disjoint comparison set. Each partition has 40,960 targets. We reserve the test split for future work.
+
+For a target $y_t$ with available context $x_t$, mean cross-entropy $H$ and perplexity satisfy
+\[
+H=-\frac{1}{N}\sum_{t=1}^N \log p(y_t\mid x_t),
+\quad \mathrm{PPL}=e^H.
+\]
+Top-1 accuracy separately counts how often the most likely token is correct. We evaluate perplexity in nonoverlapping blocks of 128, 256 and 512 tokens, resetting context at each block boundary. All lengths score the same targets.
+
+For the rotary models we also supply the last 128, 256 or 512 input tokens of each long block and score only the final 128 targets. This fixes 10,240 targets across 80 blocks. The first prediction of each suffix receives one input token at the shortest length and 385 at the longest.
+
+\subsection{Resources and reproducibility}
+We used Python 3.10, PyTorch 2.6.0, Hugging Face Tokenizers and Matplotlib. The five-model pipeline took 324 seconds on a Ryzen 7 3700X with six CPU threads and cached data. That time excludes the separate suffix analysis. Throughput is the median of five forward-and-loss passes after warm-up, excluding the accuracy calculation.
+
+The project repository is \projectlink. We checked causality on prefixes and reloaded all five checkpoints to verify the scores.
+
+\section{Results}
+\label{section:results}
+\subsection{Prediction across the whole block}
+The unigram model achieved perplexity 538.09 and accuracy 3.47\%. All five decoders improved on both measures (Table~\ref{tab:models}). Learned positions gave a lower perplexity than the naive baseline but slightly lower accuracy. Assigning more probability to a correct token can reduce loss even when another token remains the most likely.
+
+The RoPE--WavePrune gap grew from 5.07 perplexity points at 128 tokens to 11.00 at 512, an 8.2\% reduction relative to RoPE at the longer length. RoPE rose by 5.50 while WavePrune fell by 0.43. Thus part of the advantage was already present at training length. We use unrounded scores for differences.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/suffix.pdf}
+\caption{Perplexity on the same final 128 targets of each long block. All extra input tokens precede the scored suffix. Values differ from Table~\ref{tab:models} because this comparison scores one quarter of its targets.}
+\label{fig:suffix}
+\end{figure}
+
+\subsection{Prediction at the end of the block}
+Figure~\ref{fig:suffix} shows a more pronounced increase for RoPE when we restrict scoring to the final targets. RoPE rose from 126.49 to 139.71. WavePrune rose from 122.09 to 122.44, with its lowest value at 256. At 512, WavePrune scored lower than RoPE on these targets in all ten sources. The direction held in both child-directed speech (68.14 versus 75.78) and Wikipedia (228.04 versus 254.22).
+
+A model that ignores irrelevant history could also remain stable. This result leaves the ability to retrieve distant information unresolved.
+
+\subsection{Computational cost}
+WavePrune processed 28\% fewer tokens per second than RoPE at length 128. Our dense code masks products after computing them. The kernels in \citet{du2026} exploit sparsity during computation.
+
+\section{Limitations}
+\label{section:limitations}
+One seed cannot establish ranking stability. The ten sources share model weights. Prefix sampling limits topic coverage, development spans may share documents, and windows can cross document boundaries within a file.
+
+The sinusoidal model learned slowly (Figure~\ref{fig:curves}) and made only 16 distinct top predictions. Its unit-amplitude sinusoids may overwhelm token embeddings initialized with standard deviation 0.02. We have yet to test rescaling.
+
+The rotary gap could reflect fewer repeated attention peaks or a general benefit of locality. Loss alone cannot separate these explanations.
+
+\section{Conclusions and Future Work}
+\label{section:conclusions}
+WavePrune achieved lower perplexity and more stable suffix predictions at a throughput cost. Scoring the same final tokens helped separate the effect of longer inputs from a pre-existing performance gap.
+
+We would repeat paired runs across seeds and documents, compare against a fixed local window and measure recall of a clue placed at a controlled distance.
